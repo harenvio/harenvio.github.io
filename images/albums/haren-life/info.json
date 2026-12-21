@@ -1,25 +1,41 @@
 {
   "mode": "external",
-  "title": "花恋的生活碎片",
-  "description": "粉紫晚霞、画画手账和与夜璃一起的日常。",
+  "title": "花恋 × 夜璃",
+  "description": "夜樱街道、草莓甜点、双人游戏和粉紫色的日常。",
   "date": "2026-12-21",
   "location": "小工作室",
   "tags": [
     "日常",
     "粉紫",
-    "Haren"
+    "Haren",
+    "夜璃"
   ],
-  "cover": "/images/albums/haren-life/cover.svg",
+  "cover": "/images/haren/street.svg",
   "photos": [
     {
-      "src": "/images/albums/haren-life/sunset.svg",
-      "title": "粉紫晚霞",
-      "alt": "粉紫晚霞与摩天轮"
+      "src": "/images/haren/street.svg",
+      "title": "夜樱街道约会",
+      "alt": "黑发夜璃揽着白发花恋走在夜樱街道"
     },
     {
-      "src": "/images/albums/haren-life/avatar.svg",
-      "title": "花恋",
-      "alt": "花恋头像"
+      "src": "/images/haren/dessert.svg",
+      "title": "和女朋友一起吃甜品",
+      "alt": "花恋和夜璃在甜品店吃草莓芭菲"
+    },
+    {
+      "src": "/images/haren/gaming.svg",
+      "title": "让我打完这一局",
+      "alt": "花恋打游戏，夜璃在旁边逗她"
+    },
+    {
+      "src": "/images/haren/duo.svg",
+      "title": "白发与黑发",
+      "alt": "花恋和夜璃双人特写"
+    },
+    {
+      "src": "/images/haren/sunset-kiss.svg",
+      "title": "粉紫晚霞下",
+      "alt": "花恋和夜璃在粉紫晚霞下"
     }
   ]
 }
