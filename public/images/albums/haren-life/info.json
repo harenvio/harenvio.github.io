@@ -1,0 +1,25 @@
+{
+  "mode": "external",
+  "title": "花恋的生活碎片",
+  "description": "粉紫晚霞、画画手账和与夜璃一起的日常。",
+  "date": "2026-12-21",
+  "location": "小工作室",
+  "tags": [
+    "日常",
+    "粉紫",
+    "Haren"
+  ],
+  "cover": "/images/albums/haren-life/cover.svg",
+  "photos": [
+    {
+      "src": "/images/albums/haren-life/sunset.svg",
+      "title": "粉紫晚霞",
+      "alt": "粉紫晚霞与摩天轮"
+    },
+    {
+      "src": "/images/albums/haren-life/avatar.svg",
+      "title": "花恋",
+      "alt": "花恋头像"
+    }
+  ]
+}
