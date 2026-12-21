@@ -3,8 +3,8 @@ import type { FullscreenWallpaperConfig } from "../types/config";
 export const fullscreenWallpaperConfig: FullscreenWallpaperConfig = {
 	enable: true,
 	src: {
-		desktop: ["/images/haren/banner.svg"],
-		mobile: ["/images/haren/banner.svg"],
+		desktop: ["/images/haren/banner-anime.svg"],
+		mobile: ["/images/haren/banner-anime.svg"],
 	},
 	position: "center",
 	carousel: { enable: false, interval: 5 },

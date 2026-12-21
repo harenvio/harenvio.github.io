@@ -37,9 +37,9 @@ export const siteConfig: SiteConfig = {
 		// 顶栏标题文本
 		text: "花恋的小窝",
 		// 顶栏标题图标路径，默认使用 public/assets/home/home.webp
-		icon: "images/haren/avatar.svg",
+		icon: "images/haren/avatar-anime.svg",
 		// 网站Logo图片路径
-		logo: "images/haren/avatar.svg",
+		logo: "images/haren/avatar-anime.svg",
 	},
 
 	// 旧版页面自动缩放配置。默认关闭，页面尺寸优先交由响应式布局处理。
@@ -122,8 +122,8 @@ export const siteConfig: SiteConfig = {
 	banner: {
 		// 支持单张图片或图片数组，当数组长度 > 1 时自动启用轮播
 		src: {
-			desktop: ["/images/haren/banner.svg"], // 桌面横幅图片
-			mobile: ["/images/haren/banner.svg"], // 移动横幅图片
+			desktop: ["/images/haren/banner-anime.svg"], // 桌面横幅图片
+			mobile: ["/images/haren/banner-anime.svg"], // 移动横幅图片
 		}, // 使用本地横幅图片
 
 		position: "center", // 等同于 object-position，仅支持 'top', 'center', 'bottom'。默认为 'center'
