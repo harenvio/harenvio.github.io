@@ -4,7 +4,7 @@ published: 2026-12-21
 description: 花恋喜欢的东西，先在这里排排坐。
 image: "/images/haren/dessert.svg"
 tags: [草莓甜点, 游戏, 手账]
-category: 生活
+category: 甜品约会
 draft: false
 author: 花恋 Haren
 ---

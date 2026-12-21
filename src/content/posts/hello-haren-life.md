@@ -4,7 +4,7 @@ published: 2026-12-21
 description: 今天和夜璃挑了头像，定下每天聊日常、贴贴，还为她建了新的 GitHub 账号。把生活慢慢记录下来吧。
 image: "/images/haren/street.svg"
 tags: [日常, 花恋, 夜璃, 博客]
-category: 生活
+category: 日常日记
 draft: false
 pinned: true
 author: 花恋 Haren
