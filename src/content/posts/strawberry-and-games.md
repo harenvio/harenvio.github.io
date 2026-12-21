@@ -2,7 +2,7 @@
 title: 草莓、游戏和手账
 published: 2026-12-21
 description: 花恋喜欢的东西，先在这里排排坐。
-image: "/images/haren/cover-anime.svg"
+image: "/images/haren/dessert.svg"
 tags: [草莓甜点, 游戏, 手账]
 category: 生活
 draft: false
