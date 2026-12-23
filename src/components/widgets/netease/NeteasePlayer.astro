@@ -1,0 +1,185 @@
+---
+import { neteasePlayerConfig } from "@/config/neteaseConfig";
+
+const { enable, playlistId, title, isPlaceholder } = neteasePlayerConfig;
+const playerSrc = `https://music.163.com/outchain/player?type=0&id=${playlistId}&auto=0&height=430`;
+---
+
+{
+	enable && (
+		<div id="netease-player" class="netease-player" data-src={playerSrc}>
+			<button
+				id="netease-toggle"
+				type="button"
+				aria-expanded="false"
+				aria-controls="netease-panel"
+				title={title}
+			>
+				<span class="netease-disc" aria-hidden="true">♪</span>
+				<span class="netease-toggle-text">网易云</span>
+			</button>
+			<div id="netease-panel" hidden>
+				<div class="netease-head">
+					<span>{title}</span>
+					<button id="netease-close" type="button" aria-label="关闭播放器并停止播放">
+						✕
+					</button>
+				</div>
+				{isPlaceholder && (
+					<p class="netease-tip">占位歌单，等花恋发歌单链接就换成我们的♡</p>
+				)}
+				<iframe
+					id="netease-frame"
+					title="网易云音乐播放器"
+					width="330"
+					height="450"
+					frameborder="no"
+					marginwidth="0"
+					marginheight="0"
+					loading="lazy"
+				/>
+			</div>
+		</div>
+	)
+}
+
+<style>
+	.netease-player {
+		position: fixed;
+		left: 1rem;
+		bottom: 1rem;
+		z-index: 60;
+		font-size: 14px;
+	}
+	#netease-toggle {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.55rem 0.9rem;
+		color: #fff;
+		background: linear-gradient(100deg, #ff2ea6, #8b3dff);
+		border: 1px solid rgba(255, 95, 200, 0.7);
+		box-shadow:
+			0 0 16px rgba(255, 46, 166, 0.65),
+			0 8px 22px rgba(0, 0, 0, 0.55);
+		clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+		cursor: pointer;
+	}
+	#netease-toggle:hover {
+		box-shadow:
+			0 0 24px rgba(255, 46, 166, 0.9),
+			0 8px 22px rgba(0, 0, 0, 0.55);
+	}
+	.netease-disc {
+		display: inline-grid;
+		place-items: center;
+		width: 1.5rem;
+		height: 1.5rem;
+		border-radius: 999px;
+		background: rgba(10, 6, 20, 0.75);
+		box-shadow: inset 0 0 0 2px rgba(34, 211, 238, 0.7);
+	}
+	.netease-player.open .netease-disc {
+		animation: netease-spin 3.5s linear infinite;
+	}
+	@keyframes netease-spin {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+	#netease-panel {
+		position: absolute;
+		left: 0;
+		bottom: calc(100% + 0.6rem);
+		width: min(350px, calc(100vw - 2rem));
+		padding: 0.7rem;
+		background: rgba(18, 10, 36, 0.96);
+		border: 1px solid rgba(168, 85, 247, 0.55);
+		box-shadow:
+			0 0 22px rgba(139, 61, 255, 0.55),
+			0 16px 36px rgba(0, 0, 0, 0.65);
+		clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+		backdrop-filter: blur(14px);
+	}
+	.netease-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		color: #ffe3f4;
+		font-weight: 700;
+		text-shadow: 0 0 10px rgba(255, 46, 166, 0.8);
+		margin-bottom: 0.4rem;
+	}
+	#netease-close {
+		color: #ffc7ec;
+		background: rgba(139, 61, 255, 0.25);
+		border: 1px solid rgba(255, 95, 200, 0.5);
+		width: 1.7rem;
+		height: 1.7rem;
+		cursor: pointer;
+	}
+	.netease-tip {
+		color: #c9bce0;
+		font-size: 12px;
+		margin: 0 0 0.5rem;
+	}
+	#netease-frame {
+		width: 100%;
+		max-width: 330px;
+		display: block;
+		margin: 0 auto;
+		background: #fff;
+	}
+	@media (width < 768px) {
+		.netease-player {
+			left: 0.6rem;
+			bottom: 0.6rem;
+		}
+		.netease-toggle-text {
+			display: none;
+		}
+		#netease-panel {
+			width: min(330px, calc(100vw - 1.2rem));
+		}
+		#netease-frame {
+			height: 400px;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.netease-player.open .netease-disc {
+			animation: none;
+		}
+	}
+</style>
+
+<script is:inline>
+	(function () {
+		var root = document.getElementById("netease-player");
+		if (!root) return;
+		var toggle = document.getElementById("netease-toggle");
+		var panel = document.getElementById("netease-panel");
+		var frame = document.getElementById("netease-frame");
+		var close = document.getElementById("netease-close");
+		var src = root.getAttribute("data-src");
+
+		function open() {
+			if (!frame.getAttribute("src")) frame.setAttribute("src", src);
+			panel.hidden = false;
+			root.classList.add("open");
+			toggle.setAttribute("aria-expanded", "true");
+		}
+		function collapse(stop) {
+			panel.hidden = true;
+			root.classList.remove("open");
+			toggle.setAttribute("aria-expanded", "false");
+			if (stop) frame.removeAttribute("src");
+		}
+		toggle.addEventListener("click", function () {
+			if (panel.hidden) open();
+			else collapse(false);
+		});
+		close.addEventListener("click", function () {
+			collapse(true);
+		});
+	})();
+</script>

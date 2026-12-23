@@ -2,7 +2,7 @@ export const PAGE_SIZE = 8;
 
 export const LIGHT_MODE = "light",
 	DARK_MODE = "dark";
-export const DEFAULT_THEME = LIGHT_MODE;
+export const DEFAULT_THEME = DARK_MODE; // 电竞粉紫深色主题默认暗色
 
 // Banner height unit: vh
 export const BANNER_HEIGHT = 35;

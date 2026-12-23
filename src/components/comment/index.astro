@@ -29,14 +29,39 @@ if (commentConfig?.enable) {
 }
 
 const commentEnabled = post ? (post.data.comment ?? true) : true;
+const twikooConfigured = Boolean(commentConfig.twikoo?.envId);
 ---
 
 {
 	commentConfig?.enable && commentEnabled && path && (
 		<div class="card-base p-6 mb-4">
-			{commentService === "twikoo" && <Twikoo path={path} />}
+			{commentService === "twikoo" &&
+				(twikooConfigured ? (
+					<Twikoo path={path} />
+				) : (
+					<div class="twikoo-placeholder">
+						<p class="twikoo-placeholder-title">💬 评论区准备中</p>
+						<p>等 Twikoo 后端接好，这里就能留言啦♡</p>
+					</div>
+				))}
 			{commentService === "giscus" && <Giscus path={path} />}
 			{commentService === "" && null}
 		</div>
 	)
 }
+
+<style>
+	.twikoo-placeholder {
+		text-align: center;
+		padding: 1.5rem 1rem;
+		color: #c9bce0;
+		border: 1px dashed rgba(255, 95, 200, 0.5);
+		background: rgba(139, 61, 255, 0.1);
+	}
+	.twikoo-placeholder-title {
+		color: #ffe3f4;
+		font-weight: 700;
+		text-shadow: 0 0 10px rgba(255, 46, 166, 0.8);
+		margin-bottom: 0.35rem;
+	}
+</style>

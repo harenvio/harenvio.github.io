@@ -1,0 +1,417 @@
+/**
+ * 电竞粉紫酷感主题（花恋 × 夜璃）
+ * 灵感：猫耳耳机、粉紫电竞房、黑蕾丝、发光键盘。
+ * 深黑紫底 + 霓虹品红→电紫渐变 + 少量青色点缀 + HUD 斜切/细线框。
+ * 本文件在 Layout.astro 中最后导入，覆盖默认淡粉主题；
+ * 明暗两种模式都统一为深色电竞风，保证可读性。
+ */
+
+:root,
+:root.dark {
+  color-scheme: dark;
+
+  --esports-bg: #0a0614;
+  --esports-bg-2: #120a24;
+  --esports-card: #170d2b;
+  --esports-card-2: #1e1138;
+  --esports-magenta: #ff2ea6;
+  --esports-pink: #ff5fc8;
+  --esports-violet: #8b3dff;
+  --esports-purple: #a855f7;
+  --esports-cyan: #22d3ee;
+  --esports-text: #f6f1ff;
+  --esports-muted: #c9bce0;
+  --esports-line: rgba(168, 85, 247, 0.35);
+  --esports-gradient: linear-gradient(
+    100deg,
+    var(--esports-magenta),
+    var(--esports-violet) 55%,
+    var(--esports-cyan) 130%
+  );
+  --esports-glow:
+    0 0 0 1px rgba(255, 46, 166, 0.25),
+    0 0 18px rgba(139, 61, 255, 0.35),
+    0 10px 30px rgba(0, 0, 0, 0.55);
+
+  --radius-large: 0.75rem;
+
+  --primary: #ff5fc8;
+  --page-bg: var(--esports-bg);
+  --card-bg: var(--esports-card);
+  --card-bg-transparent: rgba(23, 13, 43, 0.88);
+
+  --btn-content: #ffb3e2;
+  --btn-regular-bg: rgba(139, 61, 255, 0.18);
+  --btn-regular-bg-hover: rgba(255, 46, 166, 0.28);
+  --btn-regular-bg-active: rgba(255, 46, 166, 0.42);
+  --btn-plain-bg-hover: rgba(139, 61, 255, 0.22);
+  --btn-plain-bg-active: rgba(139, 61, 255, 0.34);
+  --btn-card-bg-hover: #241447;
+  --btn-card-bg-active: #2d1a57;
+
+  --deep-text: var(--esports-text);
+  --title-active: var(--esports-pink);
+  --line-divider: rgba(168, 85, 247, 0.28);
+  --line-color: rgba(168, 85, 247, 0.32);
+  --meta-divider: rgba(255, 95, 200, 0.4);
+  --content-meta: rgba(220, 205, 245, 0.72);
+
+  --inline-code-bg: rgba(139, 61, 255, 0.25);
+  --inline-code-color: #ff9ede;
+  --selection-bg: rgba(255, 46, 166, 0.45);
+  --codeblock-bg: #0d0720;
+  --codeblock-topbar-bg: #150b2e;
+  --license-block-bg: rgba(139, 61, 255, 0.14);
+  --link-underline: rgba(255, 46, 166, 0.55);
+  --link-hover: rgba(255, 46, 166, 0.22);
+  --link-active: rgba(255, 46, 166, 0.35);
+  --float-panel-bg: #150b2e;
+
+  --scrollbar-bg: rgba(168, 85, 247, 0.55);
+  --scrollbar-bg-hover: rgba(255, 46, 166, 0.7);
+  --scrollbar-bg-active: var(--esports-magenta);
+
+  --toc-badge-bg: rgba(139, 61, 255, 0.3);
+  --toc-btn-hover: rgba(139, 61, 255, 0.22);
+  --toc-btn-active: rgba(255, 46, 166, 0.3);
+  --toc-item-active: rgba(255, 46, 166, 0.35);
+}
+
+/* ---------- 页面底色：深黑紫 + 霓虹光晕 + HUD 网格 ---------- */
+body {
+  color: var(--esports-text);
+  background:
+    radial-gradient(60rem 32rem at 85% -10%, rgba(255, 46, 166, 0.22), transparent 60%),
+    radial-gradient(55rem 30rem at -10% 20%, rgba(139, 61, 255, 0.28), transparent 60%),
+    radial-gradient(40rem 22rem at 50% 110%, rgba(34, 211, 238, 0.1), transparent 60%),
+    linear-gradient(180deg, var(--esports-bg-2), var(--esports-bg) 40%);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 75%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 75%);
+}
+
+/* 明亮模式下组件里的 text-black/* 在深底上不可读，统一翻成浅色 */
+:root:not(.dark) [class*="text-black/"],
+:root:not(.dark) .text-black {
+  color: rgba(246, 241, 255, 0.88) !important;
+}
+:root:not(.dark) [class*="bg-black/"] {
+  background-color: rgba(168, 85, 247, 0.16) !important;
+}
+:root:not(.dark) [class*="bg-white"] {
+  background-color: var(--esports-card) !important;
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: #fff;
+}
+
+/* ---------- 卡片：深色 + 霓虹描边 + 斜切角 ---------- */
+.card-base,
+.card-base-transparent {
+  position: relative;
+  background:
+    linear-gradient(160deg, rgba(255, 46, 166, 0.07), transparent 45%),
+    linear-gradient(180deg, var(--esports-card-2), var(--esports-card));
+  border: 1px solid var(--esports-line);
+  box-shadow: var(--esports-glow);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 18px) 0,
+    100% 18px,
+    100% 100%,
+    18px 100%,
+    0 calc(100% - 18px)
+  );
+}
+
+.card-base::after,
+.card-base-transparent::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 72px;
+  height: 3px;
+  background: var(--esports-gradient);
+  box-shadow: 0 0 12px rgba(255, 46, 166, 0.8);
+  pointer-events: none;
+}
+
+.card-base:hover {
+  border-color: rgba(255, 95, 200, 0.65);
+  box-shadow:
+    0 0 0 1px rgba(255, 46, 166, 0.4),
+    0 0 26px rgba(255, 46, 166, 0.4),
+    0 14px 34px rgba(0, 0, 0, 0.6);
+}
+
+/* 嵌套卡片不要重复斜切，避免裁掉内容 */
+.card-base .card-base,
+.card-base-transparent .card-base {
+  clip-path: none;
+  box-shadow: none;
+}
+
+/* ---------- 导航：深色玻璃 + 霓虹底线 ---------- */
+#navbar > div:not(.absolute),
+#navbar-wrapper .card-base {
+  background: rgba(13, 7, 28, 0.78) !important;
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid var(--esports-line);
+  box-shadow:
+    0 0 18px rgba(139, 61, 255, 0.35),
+    inset 0 -2px 0 rgba(255, 46, 166, 0.55);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
+}
+
+#navbar a,
+#navbar button {
+  color: var(--esports-text);
+}
+#navbar a:hover,
+#navbar button:hover {
+  color: var(--esports-pink);
+  text-shadow: 0 0 10px rgba(255, 46, 166, 0.9);
+}
+
+/* ---------- 横幅标题：霓虹光效 ---------- */
+body .banner-title {
+  color: #fff;
+  letter-spacing: 0.04em;
+  text-shadow:
+    0 0 6px rgba(255, 95, 200, 0.95),
+    0 0 22px rgba(255, 46, 166, 0.85),
+    0 0 46px rgba(139, 61, 255, 0.9),
+    3px 3px 0 rgba(34, 211, 238, 0.35);
+}
+
+body .banner-subtitle {
+  color: #ffe3f4;
+  text-shadow:
+    0 0 8px rgba(255, 46, 166, 0.8),
+    0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
+/* 横幅底部压暗，与深底衔接；波浪改深紫 */
+.banner-container::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 38%;
+  background: linear-gradient(180deg, transparent, rgba(10, 6, 20, 0.88));
+  pointer-events: none;
+}
+#header-waves {
+  color: var(--esports-bg);
+  filter: drop-shadow(0 -2px 10px rgba(255, 46, 166, 0.45));
+}
+
+/* ---------- 标题与正文 ---------- */
+h1,
+h2,
+h3 {
+  color: var(--esports-text);
+}
+.custom-md h1,
+.custom-md h2 {
+  border-bottom: 1px solid var(--esports-line);
+  text-shadow: 0 0 14px rgba(168, 85, 247, 0.55);
+}
+.custom-md a {
+  color: var(--esports-pink);
+}
+.custom-md a:hover {
+  color: var(--esports-cyan);
+  text-shadow: 0 0 10px rgba(34, 211, 238, 0.8);
+}
+.custom-md blockquote {
+  border-left: 3px solid var(--esports-magenta);
+  background: rgba(139, 61, 255, 0.12);
+  box-shadow: inset 0 0 24px rgba(255, 46, 166, 0.08);
+}
+
+/* ---------- 按钮 / 标签：发光 HUD 风 ---------- */
+.btn-regular,
+.btn-plain,
+.btn-card {
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    10px 100%,
+    0 calc(100% - 10px)
+  );
+  transition:
+    background-color 0.18s ease,
+    box-shadow 0.18s ease,
+    color 0.18s ease;
+}
+.btn-regular:hover,
+.btn-card:hover {
+  box-shadow:
+    0 0 14px rgba(255, 46, 166, 0.55),
+    inset 0 0 12px rgba(255, 46, 166, 0.18);
+  color: #fff;
+}
+
+/* 标签/分类小徽章 */
+a[href*="/tags/"],
+a[href*="/categories/"],
+.category-bar a {
+  border: 1px solid rgba(255, 95, 200, 0.45);
+  background: rgba(139, 61, 255, 0.16);
+  color: #ffc7ec;
+  box-shadow: 0 0 8px rgba(139, 61, 255, 0.35);
+}
+a[href*="/tags/"]:hover,
+a[href*="/categories/"]:hover,
+.category-bar a:hover {
+  background: var(--esports-gradient);
+  color: #fff;
+  box-shadow: 0 0 16px rgba(255, 46, 166, 0.75);
+}
+
+/* 分页当前页 */
+.pagination .current,
+a[aria-current="page"] {
+  background: var(--esports-gradient) !important;
+  color: #fff !important;
+  box-shadow: 0 0 16px rgba(255, 46, 166, 0.7);
+}
+
+/* ---------- 头像：霓虹光圈 ---------- */
+.card-base img[alt*="花恋"],
+.profile-avatar img,
+img.avatar {
+  box-shadow:
+    0 0 0 2px rgba(255, 46, 166, 0.7),
+    0 0 22px rgba(139, 61, 255, 0.75);
+}
+
+/* ---------- 滚动条 / 进度条 ---------- */
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--esports-magenta), var(--esports-violet));
+  border-radius: 999px;
+}
+#page-progress-bar,
+.page-progress-bar {
+  background: var(--esports-gradient) !important;
+  box-shadow: 0 0 12px rgba(255, 46, 166, 0.8);
+}
+
+/* ---------- 浮动面板 ---------- */
+.float-panel {
+  background: rgba(21, 11, 46, 0.94) !important;
+  border: 1px solid var(--esports-line);
+  box-shadow: var(--esports-glow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* ---------- 移动端：斜切减小、防溢出 ---------- */
+@media (width < 768px) {
+  .card-base,
+  .card-base-transparent {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 12px) 0,
+      100% 12px,
+      100% 100%,
+      12px 100%,
+      0 calc(100% - 12px)
+    );
+  }
+  body .banner-title {
+    font-size: clamp(1.9rem, 9vw, 2.6rem);
+    overflow-wrap: break-word;
+  }
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-base,
+  .btn-regular,
+  .btn-card {
+    transition: none;
+  }
+}
+
+/* ---------- Twikoo 评论：电竞粉紫 ---------- */
+:root,
+:root.dark,
+html.dark {
+  --tk-text: #f0e8ff;
+  --code-block-text: #e9defc;
+}
+.tk-comments,
+.tk-comment {
+  color: var(--esports-text);
+}
+.tk-input textarea,
+.tk-meta-input input {
+  background: rgba(13, 7, 28, 0.85) !important;
+  color: var(--esports-text) !important;
+  border: 1px solid rgba(168, 85, 247, 0.5) !important;
+}
+.tk-input textarea:focus,
+.tk-meta-input input:focus {
+  border-color: var(--esports-magenta) !important;
+  box-shadow: 0 0 14px rgba(255, 46, 166, 0.55) !important;
+}
+.tk-submit .tk-send,
+.tk-comments .el-button--primary {
+  background: var(--esports-gradient) !important;
+  border: none !important;
+  color: #fff !important;
+  box-shadow: 0 0 14px rgba(255, 46, 166, 0.6);
+}
+.tk-comment .tk-nick {
+  color: var(--esports-pink) !important;
+  text-shadow: 0 0 8px rgba(255, 46, 166, 0.6);
+}
+.tk-comment .tk-time,
+.tk-comment .tk-extra {
+  color: var(--esports-muted) !important;
+}
+.tk-action-icon:hover {
+  color: var(--esports-cyan) !important;
+}
+
+/* ---------- 追番卡片 ---------- */
+.anime-cover-container {
+  box-shadow: inset 0 0 0 1px rgba(255, 95, 200, 0.35);
+}
+[data-anime-status] {
+  background: linear-gradient(180deg, var(--esports-card-2), var(--esports-card)) !important;
+  border-color: var(--esports-line) !important;
+}
+[data-anime-status]:hover {
+  box-shadow: 0 0 22px rgba(255, 46, 166, 0.45);
+  border-color: rgba(255, 95, 200, 0.65) !important;
+}
